@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #06080d;
+    color: #e2e8f0;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #06080d;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 9999px;
+    border: 2px solid #06080d;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00f0ff80;
+  }
+}
+
+/* Blueprint dot matrix grid */
+.bg-cyber-grid {
+  background-image:
+    radial-gradient(rgba(0, 240, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px, 56px 56px, 56px 56px;
+}
+
+/* Subtle CRT scanline overlay (toggled via Command Palette or Navbar) */
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 240, 255, 0.03) 3px,
+    rgba(0, 0, 0, 0.12) 4px
+  );
+  pointer-events: none;
+}
+
+/* Animated gradient border shimmer */
+@keyframes border-spin {
+  to {
+    --angle: 360deg;
+  }
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 9px;
+  height: 1.1em;
+  background-color: #00f0ff;
+  vertical-align: text-bottom;
+  animation: blink-cursor 1s steps(2, start) infinite;
+}
+
+@keyframes blink-cursor {
+  to {
+    visibility: hidden;
+  }
+}
+
+.glow-text-cyan {
+  text-shadow: 0 0 24px rgba(0, 240, 255, 0.45);
+}
+
+.glow-text-emerald {
+  text-shadow: 0 0 24px rgba(16, 185, 129, 0.45);
+}
