@@ -46,9 +46,9 @@ export interface ExperienceCommit {
  */
 export const PORTFOLIO_DATA = {
   profile: {
-    name: 'Raka Pratama',
-    handle: 'raka@arch-dev',
-    domain: 'raka.dev',
+    name: 'Apostel Mangara Simatupang',
+    handle: 'apostel@arch-dev',
+    domain: 'apostel.dev',
     headline: 'Engineering resilient systems, high-craft interfaces & automated cloud infra.',
     bio: 'Software & Systems Engineer yang fokus membangun web application berperforma tinggi, arsitektur microservices yang scalable, serta tooling developer modern dengan sentuhan keamanan siber.',
     location: 'Jakarta, Indonesia (UTC+7)',
@@ -59,7 +59,7 @@ export const PORTFOLIO_DATA = {
       'Security-First Builder',
       'AI Workflow Developer',
     ],
-    email: 'hello@raka.dev',
+    email: 'hello@apostel.dev',
     github: 'https://github.com/rakapratama-dev',
     linkedin: 'https://linkedin.com/in/rakapratama-dev',
     discord: 'raka.dev#0404',
