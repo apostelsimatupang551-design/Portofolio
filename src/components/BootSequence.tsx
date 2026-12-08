@@ -8,7 +8,7 @@ interface BootSequenceProps {
 
 const BOOT_LINES = [
   { status: 'OK', text: 'Initializing kernel modules & WebGL compositor...' },
-  { status: 'OK', text: 'Mounting /dev/portfolio/raka.fs (read-write)' },
+  { status: 'OK', text: 'Mounting /dev/portfolio/apostel.fs (read-write)' },
   { status: 'OK', text: 'Establishing encrypted TLS 1.3 telemetry stream' },
   { status: 'OK', text: 'Hydrating Framer Motion 60fps physics engine' },
   { status: 'READY', text: 'System online. Launching interactive workspace...' },

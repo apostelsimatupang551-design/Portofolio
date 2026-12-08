@@ -33,7 +33,7 @@ export function ContactRestClient() {
 
   const payloadPreview = JSON.stringify(
     {
-      endpoint: 'POST https://api.raka.dev/v1/contact',
+      endpoint: 'POST https://api.apostel.dev/v1/contact',
       headers: {
         'Content-Type': 'application/json',
         'X-Client-Origin': 'portfolio-web',

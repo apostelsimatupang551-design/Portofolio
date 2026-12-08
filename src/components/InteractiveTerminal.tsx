@@ -137,7 +137,7 @@ export function InteractiveTerminal({ onToggleMatrix }: InteractiveTerminalProps
         break;
 
       case 'sudo hire':
-      case 'sudo hire raka':
+      case 'sudo hire apostel':
         lines = [
           { text: '[sudo] password for recruiter: ********', tone: 'muted' },
           { text: '[ACCESS GRANTED] Deployment pipeline initialized!', tone: 'emerald' },

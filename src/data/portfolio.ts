@@ -59,10 +59,10 @@ export const PORTFOLIO_DATA = {
       'Security-First Builder',
       'AI Workflow Developer',
     ],
-    email: 'hello@apostel.dev',
-    github: 'https://github.com/rakapratama-dev',
-    linkedin: 'https://linkedin.com/in/rakapratama-dev',
-    discord: 'raka.dev#0404',
+    email: 'apostelsimatupang551@gmail.com',
+    github: 'https://github.com/apostelsimatupang551-design',
+    linkedin: 'https://linkedin.com/in/apostel-mangara-simatupang',
+    discord: 'apostel.dev#0404',
     sshFingerprint: 'SHA256:9xK4mP2vQ8nL7wZ1bR5tY6uH3jF0cE',
   },
 
@@ -153,8 +153,8 @@ func (c *Collector) StreamPods(ctx context.Context, out chan<- PodMetric) error 
         }
     }
 }`,
-      repoUrl: 'https://github.com/rakapratama-dev/kubepulse',
-      liveUrl: 'https://kubepulse.raka.dev',
+      repoUrl: 'https://github.com/apostelsimatupang551-design/kubepulse',
+      liveUrl: 'https://kubepulse.apostel.dev',
       accent: 'cyan',
     },
     {
@@ -190,8 +190,8 @@ func (c *Collector) StreamPods(ctx context.Context, out chan<- PodMetric) error 
         _ => Verdict::Throttle { retry_after_ms: 1500 },
     }
 }`,
-      repoUrl: 'https://github.com/rakapratama-dev/sentinelgate',
-      liveUrl: 'https://sentinel.raka.dev',
+      repoUrl: 'https://github.com/apostelsimatupang551-design/sentinelgate',
+      liveUrl: 'https://sentinel.apostel.dev',
       accent: 'emerald',
     },
     {
@@ -225,8 +225,8 @@ func (c *Collector) StreamPods(ctx context.Context, out chan<- PodMetric) error 
   ]);
   return rerankWithGraphEdges(semantic, lexical, { maxTokens: 6000 });
 }`,
-      repoUrl: 'https://github.com/rakapratama-dev/repopilot',
-      liveUrl: 'https://repopilot.raka.dev',
+      repoUrl: 'https://github.com/apostelsimatupang551-design/repopilot',
+      liveUrl: 'https://repopilot.apostel.dev',
       accent: 'violet',
     },
     {
@@ -263,8 +263,8 @@ func (c *Collector) StreamPods(ctx context.Context, out chan<- PodMetric) error 
   ]);
   await tx.enqueueOutbox('ledger.settled', cmd);
 });`,
-      repoUrl: 'https://github.com/rakapratama-dev/nexusledger',
-      liveUrl: 'https://ledger.raka.dev',
+      repoUrl: 'https://github.com/apostelsimatupang551-design/nexusledger',
+      liveUrl: 'https://ledger.apostel.dev',
       accent: 'amber',
     },
   ] as ProjectItem[],
