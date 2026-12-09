@@ -1,19 +1,248 @@
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Apostel Mangara Simatupang — Systems, Full-Stack & Cloud Engineer</title>
+    <meta
+      name="description"
+      content="Portofolio Apostel Mangara Simatupang, mahasiswa D4 Teknologi Rekayasa Perangkat Lunak di Institut Teknologi Del."
+    />
+    <meta name="theme-color" content="#030711" />
+    <title>Apostel Mangara Simatupang — Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
-    />
-    <script type="module" crossorigin src="/assets/index-ClobDoIY.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-gMSECWzu.css">
+    />
+    <script type="module" crossorigin src="/assets/index-C4z_nBTH.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-E92nch0I.css">
   </head>
-  <body class="bg-[#06080d] text-slate-100 antialiased selection:bg-cyan-400/30 selection:text-cyan-200 overflow-x-hidden">
-    <div id="root"></div>
+  <body>
+    <canvas class="starfield" id="starfield" aria-hidden="true"></canvas>
+    <div class="ambient ambient--blue" aria-hidden="true"></div>
+    <div class="ambient ambient--violet" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand-mark" href="#home" aria-label="Apostel — kembali ke Home">A<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a class="nav-link is-active" href="#home">Home</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#portfolio">Portfolio</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <button class="sound-toggle" type="button" aria-label="Aktifkan suara antarmuka" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12" /></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero section-shell" id="home">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="status-dot"></span> PORTFOLIO • INSTITUT TEKNOLOGI DEL</p>
+          <h1><span class="gradient-text">Welcome to</span><br />My Portfolio</h1>
+          <p class="role-line"><span id="role-text">Web Development</span><span class="typing-caret" aria-hidden="true"></span></p>
+          <p class="hero-description">
+            Saya Apostel Mangara Simatupang, mahasiswa D4 Teknologi Rekayasa Perangkat Lunak di Institut Teknologi Del.
+            Saya tertarik membangun pengalaman web yang bermanfaat, menarik, dan mudah digunakan.
+          </p>
+          <div class="hero-actions">
+            <a class="button button--primary" href="#portfolio">Lihat Projek <span aria-hidden="true">↗</span></a>
+            <a class="button button--quiet" href="#contact">Hubungi Saya <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="social-links" aria-label="Tautan sosial">
+            <a href="mailto:apostelsimatupang551@gmail.com" aria-label="Kirim email">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" /></svg>
+            </a>
+            <a href="https://github.com/apostelsimatupang551-design" target="_blank" rel="noreferrer" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.2-.4-3.9 1.4a13.4 13.4 0 0 0-7.1 0C5 1.1 3.8 1.5 3.8 1.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.1 6.4 6.1 6.7a3.4 3.4 0 0 0-.9 2.7V22" /></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal--delay">
+          <div class="orbit orbit--one"></div>
+          <div class="orbit orbit--two"></div>
+          <div class="id-lanyard"><span>APOSTEL • PORTFOLIO</span></div>
+          <article class="profile-card" aria-label="Kartu identitas Apostel">
+            <div class="card-topline"><span>INSTITUT TEKNOLOGI DEL</span><span class="card-chip">TRPL</span></div>
+            <div class="portrait-placeholder">
+              <span class="portrait-halo"></span>
+              <span class="portrait-initials">AM</span>
+              <span class="portrait-caption">YOUR PHOTO HERE</span>
+            </div>
+            <div class="card-name">APOSTEL<br />MANGARA SIMATUPANG</div>
+            <div class="card-bottom"><span>SOFTWARE ENGINEERING</span><span>2026</span></div>
+            <div class="card-stamp">DEL</div>
+          </article>
+          <span class="floating-label floating-label--top">CREATIVE<br />DEVELOPER</span>
+          <span class="floating-label floating-label--bottom">BUILD WITH<br />PURPOSE ↗</span>
+        </div>
+        <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
+      </section>
+
+      <section class="section-shell about-section" id="about">
+        <div class="stats-grid reveal">
+          <article class="stat-card"><span class="stat-icon">&lt;/&gt;</span><strong>03</strong><span>PROJECT IDEAS</span><small>Eksperimen & karya pilihan</small></article>
+          <article class="stat-card"><span class="stat-icon">◇</span><strong>D4</strong><span>PROGRAM STUDI</span><small>Teknologi Rekayasa Perangkat Lunak</small></article>
+          <article class="stat-card"><span class="stat-icon">⌖</span><strong>IT Del</strong><span>INSTITUSI</span><small>Institut Teknologi Del</small></article>
+        </div>
+
+        <div class="about-grid">
+          <div class="section-heading reveal">
+            <p class="eyebrow">01 / ABOUT ME</p>
+            <h2>A little <span class="gradient-text">about me.</span></h2>
+            <p class="section-description">
+              Berawal dari rasa ingin tahu, saya terus belajar merancang dan membangun solusi digital.
+              Fokus saya adalah web development dan software engineering—mulai dari antarmuka hingga logika di baliknya.
+            </p>
+            <a class="text-link" href="#contact">Mari berkenalan <span>↗</span></a>
+          </div>
+          <article class="education-card reveal reveal--delay">
+            <div class="education-emblem">DEL</div>
+            <div>
+              <p class="eyebrow">PENDIDIKAN</p>
+              <h3>Institut Teknologi Del</h3>
+              <p>D4 Teknologi Rekayasa Perangkat Lunak</p>
+              <span class="education-status"><span class="status-dot"></span> Sedang menempuh pendidikan</span>
+            </div>
+            <span class="education-arrow" aria-hidden="true">↗</span>
+          </article>
+        </div>
+
+        <aside class="inspiration-card reveal">
+          <div class="inspiration-copy">
+            <p class="eyebrow">NOW PLAYING / STUDY MODE</p>
+            <h3>A little music.<br /><span class="gradient-text">A lot of ideas.</span></h3>
+            <p>Playlist untuk menemani proses belajar, eksplorasi, dan membuat sesuatu yang baru.</p>
+            <a class="button button--small" href="https://open.spotify.com/search/focus%20coding" target="_blank" rel="noreferrer">Temukan playlist <span>↗</span></a>
+          </div>
+          <div class="playlist-widget" aria-label="Kartu playlist inspirasi">
+            <div class="playlist-art"><span>FOCUS<br />FLOW</span><i>♫</i></div>
+            <div class="playlist-info"><span class="spotify-mark">●</span><p>STUDY PLAYLIST</p><h4>NgodingTime</h4><small>Playlist untuk ide-ide berikutnya</small></div>
+            <span class="play-mark" aria-hidden="true">▶</span>
+            <div class="playlist-progress"><span></span></div>
+            <div class="playlist-meta"><span>Focus mode</span><span>Good ideas ahead</span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section-shell portfolio-section" id="portfolio">
+        <div class="section-title-row reveal">
+          <div><p class="eyebrow">02 / SELECTED WORK</p><h2>My <span class="gradient-text">Portfolio</span></h2></div>
+          <span class="section-index">2024 — 2026</span>
+        </div>
+        <div class="portfolio-tabs reveal" role="tablist" aria-label="Kategori portfolio">
+          <button class="portfolio-tab is-selected" type="button" role="tab" aria-selected="true" data-panel="projects"><span>⌘</span> Projects</button>
+          <button class="portfolio-tab" type="button" role="tab" aria-selected="false" data-panel="certificates"><span>♙</span> Certificates</button>
+          <button class="portfolio-tab" type="button" role="tab" aria-selected="false" data-panel="achievements"><span>♜</span> Achievements</button>
+          <button class="portfolio-tab" type="button" role="tab" aria-selected="false" data-panel="tech"><span>⚙</span> Tech Stack</button>
+        </div>
+
+        <div class="tab-panel is-visible" id="panel-projects" role="tabpanel">
+          <div class="project-grid">
+            <article class="project-card reveal" data-project="cyber">
+              <div class="project-visual project-visual--cyber">
+                <span class="mock-window"><i></i><i></i><i></i><b>CYBER GYZN</b><em>SECURITY DASHBOARD</em><span class="mock-bars"><i></i><i></i><i></i><i></i></span></span>
+                <span class="project-number">01</span>
+              </div>
+              <div class="project-content"><p class="eyebrow">WEB APPLICATION • CONCEPT</p><h3>Cyber Gyzn</h3><p>Konsep dashboard keamanan untuk memantau aktivitas dan mengelola informasi secara terpusat.</p><button class="button button--outline project-open" type="button" data-project="cyber">Details <span>→</span></button></div>
+            </article>
+            <article class="project-card reveal reveal--delay" data-project="article">
+              <div class="project-visual project-visual--article">
+                <span class="mock-window mock-window--article"><i></i><i></i><b>ARTICLE STUDIO</b><strong>Ide menjadi<br />artikel.</strong><span class="mock-lines"></span></span>
+                <span class="project-number">02</span>
+              </div>
+              <div class="project-content"><p class="eyebrow">WEB TOOL • CONCEPT</p><h3>Bot Generate Artikel</h3><p>Konsep aplikasi untuk membantu menyusun dan mengelola draft artikel dalam satu alur kerja.</p><button class="button button--outline project-open" type="button" data-project="article">Details <span>→</span></button></div>
+            </article>
+            <article class="project-card reveal reveal--delay-more" data-project="student">
+              <div class="project-visual project-visual--student">
+                <span class="mock-window mock-window--student"><i></i><i></i><b>STUDENT DATA</b><strong>Data siswa</strong><span class="mock-input"></span><span class="mock-action"></span></span>
+                <span class="project-number">03</span>
+              </div>
+              <div class="project-content"><p class="eyebrow">WEB APPLICATION • CONCEPT</p><h3>Database Siswa</h3><p>Konsep platform untuk melihat dan mengelola informasi siswa melalui antarmuka yang sederhana.</p><button class="button button--outline project-open" type="button" data-project="student">Details <span>→</span></button></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-certificates" role="tabpanel" hidden>
+          <div class="certificate-grid">
+            <article class="certificate-card"><div class="certificate-paper"><span class="certificate-seal">✦</span><small>INSTITUT TEKNOLOGI DEL</small><strong>SERTIFIKAT</strong><span>Nama pelatihan / kursus</span><i></i><small>NAMA PENERBIT</small></div><p>Sertifikat akan ditambahkan</p></article>
+            <article class="certificate-card"><div class="certificate-paper certificate-paper--blue"><span class="certificate-seal">✦</span><small>COURSE COMPLETION</small><strong>CERTIFICATE</strong><span>Nama kursus atau workshop</span><i></i><small>ISSUED TO APOSTEL</small></div><p>Tempat sertifikat berikutnya</p></article>
+            <article class="certificate-card"><div class="certificate-paper certificate-paper--dark"><span class="certificate-seal">✦</span><small>ACHIEVEMENT</small><strong>AWARD</strong><span>Nama pencapaian</span><i></i><small>INSTITUTION / ORGANIZER</small></div><p>Tempat penghargaan berikutnya</p></article>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-achievements" role="tabpanel" hidden>
+          <div class="empty-state"><span class="empty-icon">✧</span><h3>More milestones ahead.</h3><p>Pencapaian dan pengalaman akan ditambahkan di sini seiring perjalanan belajar.</p></div>
+        </div>
+
+        <div class="tab-panel" id="panel-tech" role="tabpanel" hidden>
+          <div class="tech-grid">
+            <article class="tech-card"><span class="tech-logo tech-logo--react">⚛</span><b>React</b></article>
+            <article class="tech-card"><span class="tech-logo tech-logo--js">JS</span><b>JavaScript</b></article>
+            <article class="tech-card"><span class="tech-logo tech-logo--html">5</span><b>HTML5</b></article>
+            <article class="tech-card"><span class="tech-logo tech-logo--css">3</span><b>CSS3</b></article>
+            <article class="tech-card"><span class="tech-logo tech-logo--fa">⚑</span><b>Font Awesome</b></article>
+            <article class="tech-card"><span class="tech-logo tech-logo--python">Py</span><b>Python</b></article>
+            <article class="tech-card"><span class="tech-logo tech-logo--php">php</span><b>PHP</b></article>
+            <article class="tech-card"><span class="tech-logo tech-logo--sql">SQL</span><b>MySQL</b></article>
+            <article class="tech-card"><span class="tech-logo tech-logo--supabase">◢</span><b>Supabase</b></article>
+            <article class="tech-card"><span class="tech-logo tech-logo--firebase">●</span><b>Firebase</b></article>
+            <article class="tech-card"><span class="tech-logo tech-logo--xampp">X</span><b>XAMPP</b></article>
+            <article class="tech-card"><span class="tech-logo tech-logo--git">◆</span><b>Git</b></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell contact-section" id="contact">
+        <div class="section-title-row reveal">
+          <div><p class="eyebrow">03 / GET IN TOUCH</p><h2>Let's make something <span class="gradient-text">great.</span></h2></div>
+          <span class="section-index">OPEN TO COLLABORATION</span>
+        </div>
+        <div class="contact-grid">
+          <form class="contact-form panel-card reveal" id="contact-form">
+            <p class="eyebrow">SEND A MESSAGE</p><h3>Hubungi saya</h3><p class="form-intro">Ada ide atau ingin berdiskusi? Kirim pesan, saya senang mendengarnya.</p>
+            <label for="contact-name">Nama</label><input id="contact-name" name="name" type="text" placeholder="Nama Anda" required />
+            <label for="contact-email">Email</label><input id="contact-email" name="email" type="email" placeholder="email@contoh.com" required />
+            <label for="contact-message">Pesan</label><textarea id="contact-message" name="message" rows="4" placeholder="Ceritakan apa yang ingin Anda diskusikan..." required></textarea>
+            <button class="button button--primary form-submit" type="submit">Kirim Pesan <span>↗</span></button>
+            <p class="form-note" id="contact-status" role="status">Pesan akan disiapkan melalui aplikasi email Anda.</p>
+          </form>
+
+          <div class="comments-panel panel-card reveal reveal--delay">
+            <div class="comments-heading"><span class="comment-icon">▱</span><div><h3>Komentar <span id="comment-count">(0)</span></h3><p>Tinggalkan pesan untuk Apostel</p></div></div>
+            <form id="comment-form">
+              <label for="comment-name">Nama</label><input id="comment-name" name="name" type="text" placeholder="Masukkan nama kamu" required maxlength="50" />
+              <label for="comment-text">Komentar</label><textarea id="comment-text" name="comment" rows="4" placeholder="Tulis komentar kamu di sini..." required maxlength="500"></textarea>
+              <label class="upload-label" for="comment-photo">Foto profil <span>(opsional, maks. 5 MB)</span></label>
+              <input class="file-input" id="comment-photo" type="file" accept="image/*" />
+              <p class="file-name" id="file-name">Belum ada foto dipilih</p>
+              <button class="button button--primary form-submit" type="submit">Kirim Komentar <span>↗</span></button>
+              <p class="form-note">Komentar disimpan di browser ini saja, tidak dikirim ke server.</p>
+            </form>
+            <div class="comment-list" id="comment-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand-mark" href="#home" aria-label="Kembali ke atas">A<span>.</span></a>
+      <p>© <span id="current-year"></span> Apostel Mangara Simatupang. Dibuat dengan rasa ingin tahu.</p>
+      <a href="mailto:apostelsimatupang551@gmail.com">LET'S CONNECT ↗</a>
+    </footer>
+
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" type="button" aria-label="Tutup detail proyek">×</button>
+      <a class="dialog-back" href="#portfolio">← &nbsp; Back to projects</a>
+      <div class="dialog-content">
+        <div class="dialog-copy"><p class="eyebrow" id="dialog-category">PROJECT / CONCEPT</p><h2 id="dialog-title"></h2><p id="dialog-description"></p><h3>Technologies Used</h3><div class="dialog-tags" id="dialog-tags"></div></div>
+        <div class="dialog-preview" id="dialog-preview" aria-label="Preview proyek"></div>
+      </div>
+    </dialog>
   </body>
 </html>
