@@ -19,6 +19,7 @@
     <script type="module" src="./script.js"></script>
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
     <canvas class="starfield" id="starfield" aria-hidden="true"></canvas>
     <div class="ambient ambient--blue" aria-hidden="true"></div>
     <div class="ambient ambient--violet" aria-hidden="true"></div>
@@ -33,16 +34,47 @@
         <a class="nav-link" href="#about">About</a>
         <a class="nav-link" href="#portfolio">Portfolio</a>
         <a class="nav-link" href="#contact">Contact</a>
+        <button class="command-open" type="button" aria-haspopup="dialog">
+          <span class="command-open-label">Quick jump</span>
+          <kbd>Ctrl K</kbd>
+        </button>
         <button class="sound-toggle" type="button" aria-label="Aktifkan suara antarmuka" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12" /></svg>
         </button>
       </nav>
     </header>
 
+    <dialog class="command-palette" aria-labelledby="command-title">
+      <div class="command-panel">
+        <div class="command-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+          <input id="command-search" type="search" placeholder="Cari halaman..." autocomplete="off" aria-label="Cari bagian portofolio" />
+          <kbd>ESC</kbd>
+        </div>
+        <div class="command-results">
+          <p id="command-title" class="command-heading">NAVIGASI CEPAT <span>PORTFOLIO.EXE</span></p>
+          <button class="command-item is-active" type="button" data-target="#home" data-search="home beranda utama apostel">
+            <span class="command-icon">&gt;_</span><span><strong>Beranda</strong><small>~/home</small></span><kbd>01</kbd>
+          </button>
+          <button class="command-item" type="button" data-target="#about" data-search="about tentang profil pendidikan">
+            <span class="command-icon">{ }</span><span><strong>Tentang saya</strong><small>./about</small></span><kbd>02</kbd>
+          </button>
+          <button class="command-item" type="button" data-target="#portfolio" data-search="portfolio proyek projects sertifikat tech stack">
+            <span class="command-icon">⌘</span><span><strong>Proyek &amp; karya</strong><small>./portfolio</small></span><kbd>03</kbd>
+          </button>
+          <button class="command-item" type="button" data-target="#contact" data-search="contact kontak email pesan">
+            <span class="command-icon">↗</span><span><strong>Hubungi saya</strong><small>./contact</small></span><kbd>04</kbd>
+          </button>
+          <p class="command-empty" hidden>Tidak ada bagian yang cocok dengan pencarian.</p>
+          <p class="command-hint"><span>↑</span><span>↓</span> untuk memilih <kbd>ENTER</kbd> buka <kbd>ESC</kbd> tutup</p>
+        </div>
+      </div>
+    </dialog>
+
     <main>
       <section class="hero section-shell" id="home">
         <div class="hero-copy reveal">
-          <p class="eyebrow"><span class="status-dot"></span> PORTFOLIO • INSTITUT TEKNOLOGI DEL</p>
+          <p class="eyebrow"><span class="status-dot"></span> PORTFOLIO •</p>
           <h1><span class="gradient-text">Welcome to</span><br />My Portfolio</h1>
           <p class="role-line"><span id="role-text">Web Development</span><span class="typing-caret" aria-hidden="true"></span></p>
           <p class="hero-description">
@@ -120,12 +152,24 @@
             <p>Playlist untuk menemani proses belajar, eksplorasi, dan membuat sesuatu yang baru.</p>
             <a class="button button--small" href="https://open.spotify.com/search/focus%20coding" target="_blank" rel="noreferrer">Temukan playlist <span>↗</span></a>
           </div>
-          <div class="playlist-widget" aria-label="Kartu playlist inspirasi">
-            <div class="playlist-art"><span>FOCUS<br />FLOW</span><i>♫</i></div>
-            <div class="playlist-info"><span class="spotify-mark">●</span><p>STUDY PLAYLIST</p><h4>NgodingTime</h4><small>Playlist untuk ide-ide berikutnya</small></div>
-            <span class="play-mark" aria-hidden="true">▶</span>
-            <div class="playlist-progress"><span></span></div>
-            <div class="playlist-meta"><span>Focus mode</span><span>Good ideas ahead</span></div>
+          <div class="playlist-widget" id="music-player" role="group" aria-label="Pemutar musik original">
+            <div class="playlist-art playlist-art--focus"><span id="music-art-title">FOCUS<br />FLOW</span><i>♫</i></div>
+            <div class="playlist-info">
+              <span class="spotify-mark" aria-hidden="true">●</span>
+              <p>ORIGINAL SYNTH MIX</p>
+              <h4 id="music-track-title">Focus Mode</h4>
+              <small id="music-track-style">Lo-fi ambient · 78 BPM</small>
+            </div>
+            <div class="music-controls" aria-label="Kontrol pemutar musik">
+              <button class="music-track-change" type="button" data-direction="-1" aria-label="Musik sebelumnya">|◀</button>
+              <button class="music-play" type="button" aria-label="Putar musik" aria-pressed="false">▶</button>
+              <button class="music-track-change" type="button" data-direction="1" aria-label="Musik berikutnya">▶|</button>
+            </div>
+            <label class="music-volume-control" for="music-volume"><span aria-hidden="true">♫</span><span class="sr-only">Volume musik</span>
+              <input id="music-volume" type="range" min="0" max="100" value="28" aria-label="Volume musik" />
+            </label>
+            <div class="playlist-progress" aria-hidden="true"><span id="music-progress"></span></div>
+            <div class="playlist-meta"><span id="music-status" role="status">Tekan putar untuk memulai</span><span>LIVE LOOP</span></div>
           </div>
         </aside>
       </section>
@@ -235,6 +279,10 @@
       <p>© <span id="current-year"></span> Apostel Mangara Simatupang. Dibuat dengan rasa ingin tahu.</p>
       <a href="mailto:apostelsimatupang551@gmail.com">LET'S CONNECT ↗</a>
     </footer>
+
+    <button class="back-to-top" type="button" aria-label="Kembali ke atas" aria-hidden="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"></path></svg>
+    </button>
 
     <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
       <button class="dialog-close" type="button" aria-label="Tutup detail proyek">×</button>

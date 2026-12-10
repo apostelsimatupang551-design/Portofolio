@@ -26,6 +26,7 @@ const projectData = {
 
 const roleWords = ["Web Development", "Software Engineering", "Creative Problem Solving"];
 const roleText = document.querySelector("#role-text");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let roleIndex = 0;
 let soundEnabled = false;
 
@@ -72,6 +73,108 @@ mainNav?.querySelectorAll("a").forEach((link) => {
     mainNav.classList.remove("is-open");
   });
 });
+
+const commandPalette = document.querySelector(".command-palette");
+const commandSearch = document.querySelector("#command-search");
+const commandItems = [...document.querySelectorAll(".command-item")];
+const commandEmpty = document.querySelector(".command-empty");
+const commandOpenButton = document.querySelector(".command-open");
+let activeCommandIndex = 0;
+let commandReturnFocus;
+
+function visibleCommandItems() {
+  return commandItems.filter((item) => !item.hidden);
+}
+
+function setActiveCommand(index) {
+  const visibleItems = visibleCommandItems();
+  if (!visibleItems.length) return;
+  activeCommandIndex = (index + visibleItems.length) % visibleItems.length;
+  commandItems.forEach((item) => item.classList.toggle("is-active", item === visibleItems[activeCommandIndex]));
+}
+
+function openCommandPalette() {
+  if (!commandPalette || commandPalette.open) return;
+  commandReturnFocus = document.activeElement;
+  commandPalette.showModal();
+  commandSearch.value = "";
+  commandItems.forEach((item) => { item.hidden = false; });
+  commandEmpty.hidden = true;
+  setActiveCommand(0);
+  commandSearch.focus();
+}
+
+commandOpenButton?.addEventListener("click", openCommandPalette);
+commandSearch?.addEventListener("input", () => {
+  const query = commandSearch.value.trim().toLocaleLowerCase();
+  commandItems.forEach((item) => {
+    item.hidden = !item.dataset.search.includes(query);
+  });
+  const hasResults = visibleCommandItems().length > 0;
+  commandEmpty.hidden = hasResults;
+  setActiveCommand(0);
+});
+commandSearch?.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    event.preventDefault();
+    setActiveCommand(activeCommandIndex + (event.key === "ArrowDown" ? 1 : -1));
+  } else if (event.key === "Enter") {
+    event.preventDefault();
+    visibleCommandItems()[activeCommandIndex]?.click();
+  }
+});
+commandItems.forEach((item) => {
+  item.addEventListener("click", () => {
+    const target = document.querySelector(item.dataset.target);
+    if (!target) return;
+    commandPalette.close();
+    history.pushState(null, "", item.dataset.target);
+    target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    playInterfaceSound();
+  });
+});
+commandPalette?.addEventListener("click", (event) => {
+  if (event.target === commandPalette) commandPalette.close();
+});
+commandPalette?.addEventListener("close", () => {
+  commandReturnFocus?.focus();
+});
+window.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    if (commandPalette.open) commandPalette.close();
+    else openCommandPalette();
+    return;
+  }
+  const target = event.target;
+  const isEditing = target instanceof HTMLElement && (target.isContentEditable || target.matches("input, textarea, select"));
+  if (!commandPalette.open && event.key === "/" && !isEditing && !event.altKey && !event.ctrlKey && !event.metaKey) {
+    event.preventDefault();
+    openCommandPalette();
+  }
+});
+
+const scrollProgressBar = document.querySelector("#scroll-progress-bar");
+const backToTopButton = document.querySelector(".back-to-top");
+let scrollUiFrame = 0;
+function updateScrollUi() {
+  scrollUiFrame = 0;
+  const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollableHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight)) : 0;
+  scrollProgressBar.style.transform = `scaleX(${progress})`;
+  const shouldShowBackToTop = window.scrollY > 480;
+  backToTopButton.classList.toggle("is-visible", shouldShowBackToTop);
+  backToTopButton.setAttribute("aria-hidden", String(!shouldShowBackToTop));
+}
+function scheduleScrollUiUpdate() {
+  if (!scrollUiFrame) scrollUiFrame = window.requestAnimationFrame(updateScrollUi);
+}
+window.addEventListener("scroll", scheduleScrollUiUpdate, { passive: true });
+window.addEventListener("resize", scheduleScrollUiUpdate, { passive: true });
+backToTopButton?.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+});
+updateScrollUi();
 
 const sections = [...document.querySelectorAll("main section[id]")];
 const navLinks = [...document.querySelectorAll(".nav-link")];
@@ -265,7 +368,182 @@ document.querySelector(".sound-toggle")?.addEventListener("click", (event) => {
   if (soundEnabled) playInterfaceSound();
 });
 
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const musicTracks = [
+  {
+    title: "Focus Mode",
+    style: "Lo-fi ambient · 78 BPM",
+    art: "FOCUS\nFLOW",
+    artClass: "playlist-art--focus",
+    bpm: 78,
+    third: 3,
+    roots: [48, 53, 55, 50],
+    scale: [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24],
+    melody: [-1, 4, 6, -1, 7, 5, 4, -1, 2, 4, 5, 7, -1, 6, 4, -1],
+  },
+  {
+    title: "Creative Flow",
+    style: "Dreamy synth · 94 BPM",
+    art: "CREATIVE\nFLOW",
+    artClass: "playlist-art--flow",
+    bpm: 94,
+    third: 4,
+    roots: [48, 55, 53, 57],
+    scale: [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24],
+    melody: [7, -1, 5, 4, -1, 2, 4, -1, 7, 9, 7, -1, 4, 2, 0, -1],
+  },
+  {
+    title: "Pixel Sunset",
+    style: "Retro wave · 88 BPM",
+    art: "PIXEL\nSUNSET",
+    artClass: "playlist-art--sunset",
+    bpm: 88,
+    third: 3,
+    roots: [45, 52, 48, 55],
+    scale: [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24],
+    melody: [0, 4, -1, 6, 7, -1, 5, 4, -1, 2, 4, 7, -1, 6, 4, 2],
+  },
+];
+const musicPlayer = document.querySelector("#music-player");
+const musicTrackTitle = document.querySelector("#music-track-title");
+const musicTrackStyle = document.querySelector("#music-track-style");
+const musicArt = document.querySelector(".playlist-art");
+const musicArtTitle = document.querySelector("#music-art-title");
+const musicPlayButton = document.querySelector(".music-play");
+const musicStatus = document.querySelector("#music-status");
+const musicProgress = document.querySelector("#music-progress");
+const musicVolume = document.querySelector("#music-volume");
+let selectedMusicTrack = 0;
+let musicAudioContext;
+let musicMasterGain;
+let musicTimer = 0;
+let musicStep = 0;
+let musicBar = 0;
+let nextMusicStepAt = 0;
+
+function showMusicTrack() {
+  const track = musicTracks[selectedMusicTrack];
+  musicTrackTitle.textContent = track.title;
+  musicTrackStyle.textContent = track.style;
+  musicArtTitle.textContent = track.art;
+  musicArt.classList.remove(...musicTracks.map((item) => item.artClass));
+  musicArt.classList.add(track.artClass);
+  musicProgress.style.width = "0%";
+  if (!musicTimer) musicStatus.textContent = "Dipilih · tekan putar";
+}
+
+function playMusicNote(midiNote, startAt, duration, volume, waveform) {
+  const oscillator = musicAudioContext.createOscillator();
+  const envelope = musicAudioContext.createGain();
+  const frequency = 440 * Math.pow(2, (midiNote - 69) / 12);
+  oscillator.type = waveform;
+  oscillator.frequency.setValueAtTime(frequency, startAt);
+  envelope.gain.setValueAtTime(0.0001, startAt);
+  envelope.gain.linearRampToValueAtTime(volume, startAt + Math.min(0.08, duration / 3));
+  envelope.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+  oscillator.connect(envelope);
+  envelope.connect(musicMasterGain);
+  oscillator.start(startAt);
+  oscillator.stop(startAt + duration + 0.02);
+}
+
+function scheduleMusic() {
+  if (!musicAudioContext || musicAudioContext.state !== "running") return;
+  const track = musicTracks[selectedMusicTrack];
+  const beat = 60 / track.bpm;
+  const stepDuration = beat / 4;
+  if (nextMusicStepAt < musicAudioContext.currentTime) {
+    nextMusicStepAt = musicAudioContext.currentTime + 0.02;
+  }
+  while (nextMusicStepAt < musicAudioContext.currentTime + 0.14) {
+    const root = track.roots[musicBar % track.roots.length];
+    if (musicStep === 0) {
+      [root + 12, root + 12 + track.third, root + 19].forEach((note) => {
+        playMusicNote(note, nextMusicStepAt, beat * 3.8, 0.022, "sine");
+      });
+    }
+    if (musicStep % 4 === 0) {
+      playMusicNote(root - 12, nextMusicStepAt, beat * 0.75, 0.07, "triangle");
+    }
+    const melodyNote = track.melody[musicStep];
+    if (melodyNote >= 0) {
+      playMusicNote(root + 12 + track.scale[melodyNote], nextMusicStepAt, stepDuration * 2.2, 0.045, "triangle");
+    }
+    musicProgress.style.width = `${(musicStep / track.melody.length) * 100}%`;
+    nextMusicStepAt += stepDuration;
+    musicStep += 1;
+    if (musicStep === track.melody.length) {
+      musicStep = 0;
+      musicBar += 1;
+    }
+  }
+}
+
+async function startMusic() {
+  try {
+    const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextConstructor) throw new Error("Browser ini belum mendukung Web Audio.");
+    if (!musicAudioContext) {
+      musicAudioContext = new AudioContextConstructor();
+      musicMasterGain = musicAudioContext.createGain();
+      musicMasterGain.gain.value = Number(musicVolume.value) / 100 * 0.22;
+      musicMasterGain.connect(musicAudioContext.destination);
+    }
+    await musicAudioContext.resume();
+    if (musicAudioContext.state !== "running") throw new Error("Audio belum dapat dijalankan oleh browser.");
+    musicStep = 0;
+    musicBar = 0;
+    nextMusicStepAt = musicAudioContext.currentTime + 0.04;
+    musicTimer = window.setInterval(scheduleMusic, 25);
+    musicPlayer.classList.add("is-playing");
+    musicPlayButton.textContent = "Ⅱ";
+    musicPlayButton.setAttribute("aria-label", "Jeda musik");
+    musicPlayButton.setAttribute("aria-pressed", "true");
+    musicStatus.textContent = "Sedang diputar · musik original";
+  } catch (error) {
+    console.error("Musik portofolio tidak dapat diputar.", error);
+    musicStatus.textContent = error instanceof Error ? error.message : "Musik tidak dapat diputar.";
+  }
+}
+
+function stopMusic() {
+  window.clearInterval(musicTimer);
+  musicTimer = 0;
+  musicPlayer.classList.remove("is-playing");
+  musicPlayButton.textContent = "▶";
+  musicPlayButton.setAttribute("aria-label", "Putar musik");
+  musicPlayButton.setAttribute("aria-pressed", "false");
+  musicStatus.textContent = "Dijeda";
+  if (musicAudioContext?.state === "running") {
+    musicAudioContext.suspend().catch((error) => {
+      console.error("Musik portofolio tidak dapat dijeda.", error);
+      musicStatus.textContent = "Musik tidak dapat dijeda.";
+    });
+  }
+}
+
+musicPlayButton?.addEventListener("click", () => {
+  if (musicTimer) stopMusic();
+  else startMusic();
+});
+document.querySelectorAll(".music-track-change").forEach((button) => {
+  button.addEventListener("click", () => {
+    const wasPlaying = Boolean(musicTimer);
+    selectedMusicTrack = (selectedMusicTrack + Number(button.dataset.direction) + musicTracks.length) % musicTracks.length;
+    showMusicTrack();
+    playInterfaceSound();
+    if (wasPlaying) {
+      musicStep = 0;
+      musicBar = 0;
+      nextMusicStepAt = musicAudioContext.currentTime + 0.04;
+    }
+  });
+});
+musicVolume?.addEventListener("input", () => {
+  if (musicMasterGain && musicAudioContext) {
+    musicMasterGain.gain.setTargetAtTime(Number(musicVolume.value) / 100 * 0.22, musicAudioContext.currentTime, 0.03);
+  }
+});
+
 const revealElements = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window && !reducedMotion) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -278,6 +556,26 @@ if ("IntersectionObserver" in window && !reducedMotion) {
   revealElements.forEach((element) => revealObserver.observe(element));
 } else {
   revealElements.forEach((element) => element.classList.add("is-in-view"));
+}
+
+if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.querySelectorAll(".project-card").forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      const bounds = card.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+      card.style.setProperty("--spot-x", `${x * 100}%`);
+      card.style.setProperty("--spot-y", `${y * 100}%`);
+      card.style.setProperty("--tilt-x", `${(x - 0.5) * 7}deg`);
+      card.style.setProperty("--tilt-y", `${(0.5 - y) * 7}deg`);
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--tilt-x", "0deg");
+      card.style.setProperty("--tilt-y", "0deg");
+      card.style.setProperty("--spot-x", "50%");
+      card.style.setProperty("--spot-y", "50%");
+    });
+  });
 }
 
 const canvas = document.querySelector("#starfield");
